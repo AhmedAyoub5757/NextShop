@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛍️ NextShop — Next.js Product Catalog Demo
 
-## Getting Started
+NextShop is a **Next.js 14** demo project showcasing modern filtering, sorting, searching, and pagination using `searchParams` and `useSearchParams`.  
+It also demonstrates a responsive **custom CSS-only UI**, with a navbar, animations, and scroll effects.
 
-First, run the development server:
+⚠️ **Note:** Currently, only the **`/products`** route is functional (filters, search, sorting, pagination). The rest of the pages are placeholders.
 
+---
+
+## ✨ Features
+
+- Built with **Next.js App Router** (`app/` directory)
+- **Search, filter, sort, and paginate** products with `useSearchParams`
+- Modern **custom CSS** (no Tailwind/Bootstrap)
+- Responsive **navbar with mobile hamburger menu**
+- Smooth **scroll animations & hover effects**
+- Clean file structure for scalability
+
+---
+
+## 📂 Project Structure
+
+app/
+├── components/ # Reusable components (Navbar, ProductCard, etc.)
+├── products/ # /products page (search, filter, sort, pagination)
+├── globals.css # Custom CSS styles
+├── layout.js # App layout (Navbar + wrapper)
+└── page.js # Home page (placeholder content)
+
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repo
 ```bash
+git clone https://github.com/yourusername/nextshop-demo.git
+cd nextshop-demo
+
+2. Install dependencies
+
+npm install
+
+
+3. Run the dev server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Then open http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🧩 Usage
 
-## Learn More
+Navigate to /products to test filtering, sorting, search, and pagination.
 
-To learn more about Next.js, take a look at the following resources:
+Try combining filters + search to see the URL update with ?search=&sort=&page= etc.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Mobile users can toggle the hamburger menu for navigation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+🛠️ Built With
 
-## Deploy on Vercel
+Next.js 14
+ — React framework with App Router
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+React
+ — UI library
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Custom CSS — No external styling libraries
+
+📌 Roadmap
+
+ Add product details pages (/products/[id])
+
+ Implement /about and /contact sections
+
+ Connect with a real API instead of mock data
+
+ Add cart & checkout flow
+
+🤝 Contributing
+
+PRs are welcome! Feel free to fork this repo and submit improvements.
+
+📜 License 
+
+© 2025 Ahmed Ayoub

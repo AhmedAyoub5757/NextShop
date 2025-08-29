@@ -1,95 +1,56 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// app/page.js
+'use client';
+
+import Link from 'next/link';
+import { useEffect } from 'react';
+// import { products } from '../data/products';
+import { products } from './data/products';
+// import './home.css';
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  useEffect(() => {
+    // small entrance animation trigger (optional)
+    const root = document.querySelector('.home-hero');
+    if (root) root.classList.add('reveal');
+  }, []);
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+  const featured = products.slice(0, 4);
+
+  return (
+    <main className="home-main">
+      <section className="home-hero">
+        <div className="hero-inner">
+          <h1 className="hero-title">Design-forward shop UI<br/><span>built with Next.js</span></h1>
+          <p className="hero-sub">Filtering · Sorting · Search · Pagination — powered by URL searchParams for shareable state.</p>
+          <div className="hero-ctas">
+            <Link href="/products"><a className="btn btn-primary">Browse Products</a></Link>
+            <a className="btn btn-ghost" href="#about">Learn more</a>
+          </div>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <div className="hero-card">
+          <div className="hero-card-grid">
+            {featured.map((p) => (
+              <article key={p.id} className="mini-card">
+                <div className="mini-thumb" />
+                <div className="mini-body">
+                  <div className="mini-title">{p.name}</div>
+                  <div className="mini-meta">{p.category} • ${p.price}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="home-section">
+        <h2>Why this template?</h2>
+        <p>Clean, modern design and stateful URL-driven controls so filtering & pagination are shareable and bookmarkable.</p>
+      </section>
+
+      <section id="contact" className="home-section">
+        <h2>Need a custom feature?</h2>
+        <p>Want me to add server-side data fetching, API routes, or auth? Tell me — I will extend it.</p>
+      </section>
+    </main>
   );
 }

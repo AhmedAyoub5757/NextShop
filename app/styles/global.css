@@ -1,0 +1,99 @@
+/* styles/globals.css - import this in app/layout.js */
+
+/* CSS Reset (basic) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#__next { height: 100%; }
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f8fbff 0%, #f0f4fa 100%);
+  color: #0f1724;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* layout */
+.app-shell {
+  display:flex;
+  min-height:100vh;
+  flex-direction:column;
+}
+.page-container {
+  flex:1;
+  padding: 3.2rem 1.2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* site footer */
+.site-footer {
+  background: linear-gradient(90deg, rgba(13,110,253,0.07), rgba(0,0,0,0.02));
+  padding: 1rem;
+  text-align:center;
+  font-size:0.9rem;
+  color: #334155;
+}
+
+/* utility */
+.container-wide { max-width: 1200px; margin: 0 auto; }
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+  background: #f3f4f6;
+  color: #0f1724;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(2,6,23,0.08); }
+.btn-primary { background: linear-gradient(90deg,#0d6efd,#3366ff); color: white; }
+.btn-ghost { background: transparent; border: 1px solid rgba(15,23,36,0.06); }
+
+/* small buttons */
+.btn-sm { padding: 0.45rem 0.7rem; border-radius: 8px; background: #0d6efd; color: #fff; font-size:0.9rem; }
+
+/* nav styles placed here in globals */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+.nav-shadow { box-shadow: 0 8px 30px rgba(15,23,36,0.08); background: rgba(255,255,255,0.8); }
+.nav-inner {
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding: 0.8rem 1rem;
+}
+.brand-link { display:flex; align-items:center; gap:0.7rem; font-weight:600; color: #0f1724; text-decoration:none; }
+.logo-dot { width:10px; height:10px; border-radius:50%; background: linear-gradient(90deg,#0d6efd,#5b8cff); box-shadow: 0 4px 10px rgba(13,110,253,0.15); }
+
+/* nav links */
+.links { display:flex; gap:1rem; align-items:center; }
+.nav-link { color: #475569; text-decoration:none; padding:0.45rem 0.6rem; border-radius:8px; transition: background .18s; }
+.nav-link:hover { background: rgba(13,110,253,0.06); color: #0d6efd; }
+.nav-link.active { color: #0d6efd; font-weight:600; }
+
+/* hamburger (mobile) */
+.hamburger { display:none; background:transparent; border:none; cursor:pointer; padding:6px; }
+.hamburger span { display:block; width:20px; height:2px; background:#0f1724; margin:4px 0; transition: transform .2s, opacity .2s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 880px) {
+  .links { position: absolute; right: 12px; top: 64px; background: white; padding:0.8rem; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08); display:none; flex-direction:column; min-width:160px; }
+  .links.open { display:flex; }
+  .hamburger { display:block; }
+}
